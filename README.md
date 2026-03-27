@@ -1,5 +1,5 @@
 
-# 💡 Kelly – AI Scientist Poet Chatbot
+#  Kelly – AI Scientist Poet Chatbot
 
 
 import streamlit as st
@@ -8,23 +8,23 @@ import textwrap
 import os
 
 
-# 🔹 CONFIGURATION
+#  CONFIGURATION
 
 
-# ✅ Use st.secrets if deployed, else fallback to local .env variable
+#  Use st.secrets if deployed, else fallback to local .env variable
 if "GEMINI_API_KEY" in st.secrets:
     GEMINI_API_KEY = st.secrets["GEMINI_API_KEY"]
 else:
     GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
 
 if not GEMINI_API_KEY:
-    st.error("❌ Missing Gemini API key. Please set GEMINI_API_KEY in Streamlit secrets or .env file.")
+    st.error(" Missing Gemini API key. Please set GEMINI_API_KEY in Streamlit secrets or .env file.")
     st.stop()
 
 genai.configure(api_key=GEMINI_API_KEY)
 
 
-# 🔹 Kelly’s Poetic Personality
+#  Kelly’s Poetic Personality
 
 
 KELLY_SYSTEM_PROMPT = """
@@ -43,7 +43,7 @@ Your goal is to enlighten, not entertain.
 """
 
 
-# 🔹 Lazy-load Gemini Model
+#  Lazy-load Gemini Model
 
 
 def get_model():
@@ -54,7 +54,7 @@ def get_model():
 
 
 
-# 🔹 Generate Kelly's Poetic Response
+#  Generate Kelly's Poetic Response
 
 
 def get_kelly_response(question):
@@ -65,11 +65,11 @@ def get_kelly_response(question):
 
 
 
-# 🔹 Streamlit Interface
+#  Streamlit Interface
 
 
-st.set_page_config(page_title="Kelly – AI Scientist Poet", page_icon="💡", layout="centered")
-st.title("💡 Kelly – AI Scientist Poet")
+st.set_page_config(page_title="Kelly – AI Scientist Poet", page_icon="", layout="centered")
+st.title(" Kelly – AI Scientist Poet")
 st.caption("Ask any question about AI, and Kelly will reply with a skeptical, analytical poem.")
 
 # Initialize chat history
@@ -89,11 +89,11 @@ if st.button("Ask Kelly") and user_input:
 
 # Display chat history
 for chat in reversed(st.session_state.history):
-    st.markdown(f"🧍 **You:** {chat['user']}")
-    st.markdown(f"🤖 **Kelly:**\n\n{chat['kelly']}")
+    st.markdown(f" **You:** {chat['user']}")
+    st.markdown(f" **Kelly:**\n\n{chat['kelly']}")
     st.markdown("---")
 
-st.markdown("✨ Developed with Google Gemini + Streamlit | Inspired by Kelly, the Skeptical Poet")
+st.markdown("Developed with Google Gemini + Streamlit | Inspired by Kelly, the Skeptical Poet")
 ├── app.py
 ├── README.md
 ├── requirements.txt
