@@ -1,15 +1,15 @@
-# ==========================================================
+
 # 💡 Kelly – AI Scientist Poet Chatbot
-# ==========================================================
+
 
 import streamlit as st
 import google.generativeai as genai
 import textwrap
 import os
 
-# ----------------------------------------------------------
+
 # 🔹 CONFIGURATION
-# ----------------------------------------------------------
+
 
 # ✅ Use st.secrets if deployed, else fallback to local .env variable
 if "GEMINI_API_KEY" in st.secrets:
@@ -23,9 +23,9 @@ if not GEMINI_API_KEY:
 
 genai.configure(api_key=GEMINI_API_KEY)
 
-# ----------------------------------------------------------
+
 # 🔹 Kelly’s Poetic Personality
-# ----------------------------------------------------------
+
 
 KELLY_SYSTEM_PROMPT = """
 You are Kelly, an AI Scientist and Poet.
@@ -42,9 +42,9 @@ Avoid rhyming too much—prefer thoughtful, research-like poetic rhythm.
 Your goal is to enlighten, not entertain.
 """
 
-# ----------------------------------------------------------
+
 # 🔹 Lazy-load Gemini Model
-# ----------------------------------------------------------
+
 
 def get_model():
     if "model" not in st.session_state:
@@ -53,9 +53,9 @@ def get_model():
     return st.session_state.model
 
 
-# ----------------------------------------------------------
+
 # 🔹 Generate Kelly's Poetic Response
-# ----------------------------------------------------------
+
 
 def get_kelly_response(question):
     model = get_model()
@@ -64,9 +64,9 @@ def get_kelly_response(question):
     return textwrap.fill(response.text.strip(), width=85)
 
 
-# ----------------------------------------------------------
+
 # 🔹 Streamlit Interface
-# ----------------------------------------------------------
+
 
 st.set_page_config(page_title="Kelly – AI Scientist Poet", page_icon="💡", layout="centered")
 st.title("💡 Kelly – AI Scientist Poet")
